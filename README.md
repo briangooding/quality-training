@@ -1,6 +1,6 @@
 # quality-training
 
-Quality-training projects, consolidated into one repository: three static web apps, one per top-level folder.
+Practice quality skills and plain technical English with three static web apps
 
 ## Live
 https://briangooding.github.io/quality-training/ (index)
