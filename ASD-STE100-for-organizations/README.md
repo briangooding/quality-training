@@ -2,9 +2,15 @@
 
 A training app that helps employees learn and apply **ASD-STE100 Simplified Technical English (STE)** and technical writing best practices.
 
-It is a static web app with no build step, no server-side code and no external dependencies. It runs offline, on GitHub Pages, or on any intranet web server. All learner data stays in the learner's browser.
+## Live
 
-## Features
+https://briangooding.github.io/quality-training/ASD-STE100-for-organizations/
+
+It is published automatically from the `main` branch of the [quality-training](https://github.com/briangooding/quality-training) repository.
+
+## What it does
+
+It is a static web app with no build step, no server-side code and no external dependencies. It runs offline, on GitHub Pages, or on any intranet web server. All learner data stays in the learner's browser.
 
 | Area | What it does |
 | --- | --- |
@@ -34,62 +40,7 @@ Each issue shows the ASD-STE100 Issue 9 rule number.
 
 The checker is rule-based. It cannot check meaning or identify parts of speech, so it cannot find a word with the wrong meaning or in the wrong part of speech, an inconsistent technical name, a phrasal verb that is not in the word list, or omitted articles. A trained person must make the final review.
 
-## The STE word list
-
-The 317 entries in `js/data/dictionary.js` were checked against the dictionary of **ASD-STE100 Issue 9 (2025-01-15)**. Each entry is a word that is not approved in any part of speech, with the approved alternatives from the specification. The notes are our own guidance.
-
-- Words that are approved in one part of speech but not in another (for example CHECK, approved only as a noun) are left out, because the checker cannot identify parts of speech. Two patterns ("check that", "check the" at the start of a sentence) catch the most frequent verb use.
-- Approved inflections are not flagged: for example, "remain" is not approved, but "remaining" is.
-- `NOT_LISTED` has 20 words that are not in the dictionary at all (for example "might", "could", "please", "etc."), with our suggestions.
-- `COMMONLY_MISTAKEN` lists approved words that writers often avoid by mistake (approximately, sufficient, subsequently, contact, torque).
-
-The word list is a selection. It does not include the definitions or examples of the specification.
-
-### Use the full dictionary
-
-The specification is free, but ASD's copyright notice does not permit reproduction or publication without written authority, except for the organizations that it lists (for example, ASD and AIA member companies and their customers, defense ministries, and universities for education). For this reason, this repository does not include the full dictionary. Your organization can convert its own copy:
-
-1. Download the specification from [asd-ste100.org](https://www.asd-ste100.org).
-2. Install `pdftotext` (`poppler-utils`), then run:
-
-   ```bash
-   python3 tools/import_ste_dictionary.py ASD-STE100_ISSUE9.pdf
-   ```
-
-3. Put the output file, `ste-dictionary.json`, next to `index.html` on your server. The app loads it at startup, and the checker and the Word list then use all the words that are not approved in any part of speech (1,167 in Issue 9).
-
-`ste-dictionary.json` and PDF files are in `.gitignore`. Do not publish them, and use them only as your organization's rights permit.
-
-## Open the app
-
-**https://briangooding.github.io/quality-training/ASD-STE100-for-organizations/**
-
-It is published automatically from the `main` branch of the [quality-training](https://github.com/briangooding/quality-training) repository.
-
-## Run locally
-
-ES modules do not load from `file://`, so serve the folder over HTTP:
-
-```bash
-python3 -m http.server 8080
-```
-
-Then open http://localhost:8080.
-
-## Deploy
-
-Copy the repository content to any static web host that uses HTTPS.
-
-### GitHub Pages
-
-This app is already published as part of the quality-training repository (see **Open the app**). To publish a copy from a separate repository instead:
-
-1. In the repository on GitHub, open **Settings → Pages**.
-2. Under **Build and deployment**, set **Source** to **Deploy from a branch**.
-3. Select the branch and the **/ (root)** folder, then select **Save**.
-4. After one or two minutes, the app is at `https://<owner>.github.io/<repository>/`.
-
-## Install on a phone
+## How to use
 
 The app is a progressive web app (PWA). When it is on an HTTPS site (for example GitHub Pages), employees can install it. It then opens in its own window, without the browser bars, and works offline after the first visit.
 
@@ -124,7 +75,45 @@ Settings file format:
 
 Rule IDs for `disabledRules`: `sentence-length`, `paragraph-length`, `unapproved-word`, `org-term`, `ing-form`, `passive-voice`, `progressive-tense`, `perfect-tense`, `multiple-instructions`, `condition-first`, `noun-cluster`, `safety-command`, `note-command`, `contraction`, `semicolon`.
 
-## Project structure
+## Run locally
+
+ES modules do not load from `file://`, so serve the folder over HTTP:
+
+```bash
+python3 -m http.server 8080
+```
+
+Then open http://localhost:8080.
+
+## How it's built
+
+### The STE word list
+
+The 317 entries in `js/data/dictionary.js` were checked against the dictionary of **ASD-STE100 Issue 9 (2025-01-15)**. Each entry is a word that is not approved in any part of speech, with the approved alternatives from the specification. The notes are our own guidance.
+
+- Words that are approved in one part of speech but not in another (for example CHECK, approved only as a noun) are left out, because the checker cannot identify parts of speech. Two patterns ("check that", "check the" at the start of a sentence) catch the most frequent verb use.
+- Approved inflections are not flagged: for example, "remain" is not approved, but "remaining" is.
+- `NOT_LISTED` has 20 words that are not in the dictionary at all (for example "might", "could", "please", "etc."), with our suggestions.
+- `COMMONLY_MISTAKEN` lists approved words that writers often avoid by mistake (approximately, sufficient, subsequently, contact, torque).
+
+The word list is a selection. It does not include the definitions or examples of the specification.
+
+#### Use the full dictionary
+
+The specification is free, but ASD's copyright notice does not permit reproduction or publication without written authority, except for the organizations that it lists (for example, ASD and AIA member companies and their customers, defense ministries, and universities for education). For this reason, this repository does not include the full dictionary. Your organization can convert its own copy:
+
+1. Download the specification from [asd-ste100.org](https://www.asd-ste100.org).
+2. Install `pdftotext` (`poppler-utils`), then run:
+
+   ```bash
+   python3 tools/import_ste_dictionary.py ASD-STE100_ISSUE9.pdf
+   ```
+
+3. Put the output file, `ste-dictionary.json`, next to `index.html` on your server. The app loads it at startup, and the checker and the Word list then use all the words that are not approved in any part of speech (1,167 in Issue 9).
+
+`ste-dictionary.json` and PDF files are in `.gitignore`. Do not publish them, and use them only as your organization's rights permit.
+
+### Project structure
 
 ```
 index.html              App shell
@@ -144,7 +133,7 @@ tools/                  Importer for the full STE dictionary
 tests/                  Node tests for the checker, content and importer
 ```
 
-## Tests
+### Tests
 
 ```bash
 npm test
@@ -152,14 +141,27 @@ npm test
 
 The tests use the built-in Node test runner (Node 18 or later). They cover the checker rules, and they also confirm that every model answer and every "STE" lesson example passes the checker, and every exercise original fails it. When you add content, the tests show if an example contradicts the checker.
 
-## Add content
+### Add content
 
 - **Module:** add an object to `MODULES` in `js/data/lessons.js` (`id`, `title`, `section`, `minutes`, `summary`, `body`, `rules`, `quiz`).
 - **Exercise:** add an object to `EXERCISES` in `js/data/exercises.js`. Set `mode` to `procedural`, `descriptive` or `auto`.
 - **STE word:** add `{ word, pos, alternatives, note }` to `DICTIONARY` in `js/data/dictionary.js`. Check the word and its alternatives in the current issue of the specification, and do not add words that are approved in another part of speech. For organization-specific words, use the Organization settings instead.
 
-## Important note about the STE specification
+### Important note about the STE specification
 
 This app is a training aid. It is not affiliated with or endorsed by ASD. ASD-STE100 is a trademark of ASD.
 
 The word list is a verified selection, not the full official dictionary, and the lessons are summaries in our own words. Get the official specification free of charge from [asd-ste100.org](https://www.asd-ste100.org) and use it as the reference. For lead writers, think about formal STE training from a qualified trainer.
+
+## Deploy
+
+Copy the repository content to any static web host that uses HTTPS.
+
+### GitHub Pages
+
+This app is already published as part of the quality-training repository (see **Open the app**). To publish a copy from a separate repository instead:
+
+1. In the repository on GitHub, open **Settings → Pages**.
+2. Under **Build and deployment**, set **Source** to **Deploy from a branch**.
+3. Select the branch and the **/ (root)** folder, then select **Save**.
+4. After one or two minutes, the app is at `https://<owner>.github.io/<repository>/`.
