@@ -9,3 +9,10 @@ Quality-training projects, consolidated into one repository.
 | [quality-standards-drill](quality-standards-drill/) | Quality standards drill and QMS deck |
 
 Each folder was imported with its full commit history via `git subtree`.
+
+## Live apps
+
+- https://briangooding.github.io/quality-training/ (index)
+- https://briangooding.github.io/quality-training/freelance-test-kit/
+- https://briangooding.github.io/quality-training/ASD-STE100-for-organizations/
+- https://briangooding.github.io/quality-training/quality-standards-drill/
