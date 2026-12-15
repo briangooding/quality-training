@@ -12,7 +12,21 @@ Each folder was imported with its full commit history via `git subtree`.
 
 ## Live apps
 
+Every app folder is published to GitHub Pages by `.github/workflows/pages.yml` each time `main` changes.
+
 - https://briangooding.github.io/quality-training/ (index)
 - https://briangooding.github.io/quality-training/freelance-test-kit/
 - https://briangooding.github.io/quality-training/ASD-STE100-for-organizations/
 - https://briangooding.github.io/quality-training/quality-standards-drill/
+
+## Adding a new app
+
+Each folder that contains an app (it has an `index.html` at its top level) must be linked in three places. The workflow publishes the whole repository, so the new folder goes live at `https://briangooding.github.io/quality-training/<folder>/` with no workflow change.
+
+1. **Folder README:** add an `## Open the app` section near the top with the live link and a note that it is published from `main`.
+2. **This README:** add the folder to the table at the top and to **Live apps**.
+3. **`index.html` (root landing page):** add a `<li>` linking to `<folder>/` with a one-line description.
+
+Why all three: people land on the folder README, this README, or the landing page, and a missing link in any of them leaves that visitor without a way to open the app.
+
+Keep paths inside an app relative (for example `app.js`, not `/app.js`), because apps are served from a subfolder, not the site root.

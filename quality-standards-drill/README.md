@@ -4,14 +4,9 @@ A single-page quiz for learning quality management system (QMS) fundamentals, IS
 
 ## Open the app
 
-**https://briangooding.github.io/quality-standards-drill/**
+**https://briangooding.github.io/quality-training/quality-standards-drill/**
 
-That address works once GitHub Pages is turned on for this repository:
-
-1. Go to **Settings → Pages** in this repository.
-2. Under **Build and deployment**, set **Source** to **Deploy from a branch**.
-3. Choose branch `main` and folder `/ (root)`, then **Save**.
-4. Wait about a minute and reload the address above.
+It is published automatically from the `main` branch of the [quality-training](https://github.com/briangooding/quality-training) repository.
 
 You can also run it without GitHub: download `index.html` and open it in any browser. It needs an internet connection only for its fonts, and falls back to system fonts without one.
 

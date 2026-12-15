@@ -11,6 +11,12 @@ Short, hands-on lessons in five quality-management skills, with an exercise afte
 | Change Management | Change control, impact assessment, ADKAR |
 | Capstone | Build an 8D report builder together, step by step |
 
+## Open the app
+
+**https://briangooding.github.io/quality-training/freelance-test-kit/**
+
+It is published automatically from the `main` branch of the [quality-training](https://github.com/briangooding/quality-training) repository.
+
 ## Use it
 
 Open `index.html` in a browser. There's no install or build step. Your progress is saved in the browser.

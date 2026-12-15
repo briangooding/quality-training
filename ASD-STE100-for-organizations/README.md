@@ -60,6 +60,12 @@ The specification is free, but ASD's copyright notice does not permit reproducti
 
 `ste-dictionary.json` and PDF files are in `.gitignore`. Do not publish them, and use them only as your organization's rights permit.
 
+## Open the app
+
+**https://briangooding.github.io/quality-training/ASD-STE100-for-organizations/**
+
+It is published automatically from the `main` branch of the [quality-training](https://github.com/briangooding/quality-training) repository.
+
 ## Run locally
 
 ES modules do not load from `file://`, so serve the folder over HTTP:
@@ -75,6 +81,8 @@ Then open http://localhost:8080.
 Copy the repository content to any static web host that uses HTTPS.
 
 ### GitHub Pages
+
+This app is already published as part of the quality-training repository (see **Open the app**). To publish a copy from a separate repository instead:
 
 1. In the repository on GitHub, open **Settings → Pages**.
 2. Under **Build and deployment**, set **Source** to **Deploy from a branch**.
