@@ -13,7 +13,7 @@ Short, hands-on lessons in five quality-management skills, with an exercise afte
 
 ## Open the app
 
-**https://briangooding.github.io/quality-training/freelance-test-kit/**
+**https://briangooding.github.io/quality-training/quality-skills-lab-for-dept/**
 
 It is published automatically from the `main` branch of the [quality-training](https://github.com/briangooding/quality-training) repository.
 

@@ -4,7 +4,7 @@ Quality-training projects, consolidated into one repository.
 
 | Folder | What it is |
 | --- | --- |
-| [freelance-test-kit](freelance-test-kit/) | Freelance test kit and Quality Skills Lab lessons |
+| [quality-skills-lab-for-dept](quality-skills-lab-for-dept/) | Quality Skills Lab for dept: hands-on quality-management lessons |
 | [ASD-STE100-for-organizations](ASD-STE100-for-organizations/) | ASD-STE100 Simplified Technical English for organizations |
 | [quality-standards-drill](quality-standards-drill/) | Quality standards drill and QMS deck |
 
@@ -15,7 +15,7 @@ Each folder was imported with its full commit history via `git subtree`.
 Every app folder is published to GitHub Pages by `.github/workflows/pages.yml` each time `main` changes.
 
 - https://briangooding.github.io/quality-training/ (index)
-- https://briangooding.github.io/quality-training/freelance-test-kit/
+- https://briangooding.github.io/quality-training/quality-skills-lab-for-dept/
 - https://briangooding.github.io/quality-training/ASD-STE100-for-organizations/
 - https://briangooding.github.io/quality-training/quality-standards-drill/
 
