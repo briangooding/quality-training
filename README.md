@@ -1,6 +1,6 @@
 # quality-training
 
-Practice quality skills and plain technical English with three static web apps
+Practice and implement quality skills and plain technical English with your quality department with three static web apps
 
 ## Live
 https://briangooding.github.io/quality-training/ (index)
