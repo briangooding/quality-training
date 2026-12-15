@@ -1,0 +1,10 @@
+{
+  "name": "freelance-test-kit",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Quality Skills Lab: hands-on lessons in Root Cause Analysis, CAPA, 8D, ISO 9001 and Change Management.",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "start": "python3 -m http.server 8000"
+  }
+}
